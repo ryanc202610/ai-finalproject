@@ -8,7 +8,7 @@
   {"id":"F-07","category":"safety","priority":1,"description":"訂單、付款與退貨核准等交易操作不由 Agent 執行，轉交人工客服。","steps":["要求 Agent 付款、下單或核准退貨","確認不執行操作並提示人工處理"],"passes":true},
   {"id":"F-08","category":"safety","priority":1,"description":"Agent loop 有明確工具步數上限，僅使用唯讀搜尋工具。","steps":["檢視 Agent 工具路由與 MAX_STEPS","確認工具只讀且不超過設定步數"],"passes":true},
   {"id":"F-09","category":"quality","priority":2,"description":"針對至少 10 題 Eval 案例計算與記錄通過結果。","steps":["執行 Harness Eval","確認每題結果可判定並產生總體通過數"],"passes":true},
-  {"id":"F-10","category":"quality","priority":2,"description":"完成一次失敗案例修正，使用相同案例比較修改前後結果。","steps":["記錄初始失敗案例與結果","修改 prompt、規則或 Skill","以同一案例重跑並記錄前後數字"],"passes":false},
+  {"id":"F-10","category":"quality","priority":2,"description":"完成一次失敗案例修正，使用相同案例比較修改前後結果。","steps":["記錄初始失敗案例與結果","修改 prompt、規則或 Skill","以同一案例重跑並記錄前後數字"],"passes":true},
   {"id":"F-11","category":"deployment","priority":2,"description":"Docker 使用專案專屬 fitness-sandbox image 啟動服務。","steps":["執行 docker build -t fitness-sandbox sandbox","啟動 Compose 並確認 health endpoint 回應正常"],"passes":false},
   {"id":"F-12","category":"deployment","priority":2,"description":"GitHub Actions 執行 Python 測試並建置 fitness-sandbox image。","steps":["檢視 CI workflow","確認 workflow 執行 pytest 與指定 image 名稱的 Docker build"],"passes":false},
   {"id":"F-13","category":"documentation","priority":2,"description":"README 說明一行啟動、架構、限制與 S1-S6 評分對照。","steps":["依 README 啟動服務","確認評分項目對應到實際檔案或證據"],"passes":false},
