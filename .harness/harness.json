@@ -1,0 +1,21 @@
+{
+  "project": "FitGear AI 選購助手",
+  "commands": {
+    "setup": "uv sync",
+    "start": "uv run python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+    "stop": "",
+    "test": "uv run python -m pytest -q",
+    "lint": "uv run python -m compileall -q app tests",
+    "smoke": "uv run python -c \"from app.agent import answer; assert 'FG-D01' in answer('推薦啞鈴，預算 5000').text\"",
+    "sandbox_build": "docker build -t fitness-sandbox sandbox"
+  },
+  "commands_windows": {
+    "setup": "uv sync",
+    "start": "uv run python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+    "test": "uv run python -m pytest -q",
+    "lint": "uv run python -m compileall -q app tests",
+    "smoke": "uv run python -c \"from app.agent import answer; assert 'FG-D01' in answer('推薦啞鈴，預算 5000').text\""
+  },
+  "eval": {"cases": "evals/cases.json", "command": "uv run python -m app.eval_runner", "input": "stdin"},
+  "state": {"features": "feature_list.json", "progress": "claude-progress.md"}
+}

@@ -1,0 +1,5 @@
+# harness-kit
+.harness/runs/
+.env
+.env.*
+!.env.example

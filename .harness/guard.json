@@ -1,0 +1,5 @@
+{
+  "protected_branches": ["main", "master"],
+  "extra_rules": [],
+  "disabled_rules": []
+}

@@ -1,0 +1,1 @@
+"""FitGear AI shopping assistant."""

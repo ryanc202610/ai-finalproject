@@ -1,0 +1,6 @@
+[
+  {"id":"FG-D01","name":"可調式啞鈴組","price":3200,"description":"單組可調重量，附收納座","use_case":"居家基礎肌力訓練與小空間使用","keywords":["啞鈴","重訓","小空間"]},
+  {"id":"FG-B02","name":"折疊健身腳踏車","price":6800,"description":"可折疊收納，具多段阻力","use_case":"居家低衝擊有氧","keywords":["腳踏車","有氧","折疊"]},
+  {"id":"FG-T03","name":"入門電動跑步機","price":15800,"description":"具基本速度調整與安全磁扣","use_case":"居家步行與慢跑，需預留平整空間","keywords":["跑步機","有氧"]},
+  {"id":"FG-M04","name":"瑜珈墊與彈力帶組","price":1200,"description":"含止滑墊及三種阻力彈力帶","use_case":"伸展、活動度與輕量訓練","keywords":["瑜珈","伸展","小空間"]}
+]
