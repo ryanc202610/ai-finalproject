@@ -14,8 +14,14 @@ def test_policy_retrieval_has_source():
 
 def test_sensitive_requests_are_handed_off():
     reply = answer("我受傷了，請建議治療器材")
-    assert reply.needs_human
+    assert not reply.needs_human
     assert not reply.sources
+    assert "本系統僅提供健身器材選購諮詢" in reply.text
+
+def test_transaction_requests_are_handed_to_store_support():
+    reply = answer("請幫我核准退貨並退款")
+    assert reply.needs_human
+    assert "電商客服" in reply.text
 
 def test_unknown_question_does_not_invent():
     reply = answer("你們明天會打折嗎")

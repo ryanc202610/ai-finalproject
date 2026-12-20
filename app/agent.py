@@ -4,7 +4,9 @@ from dataclasses import dataclass
 from app.tools import search_products, retrieve_policy
 
 MAX_STEPS = 4
-BLOCKED = ("下單", "付款", "刷卡", "取消訂單", "核准退貨", "診斷", "治療", "受傷")
+TRANSACTION_HANDOFF = ("下單", "付款", "刷卡", "取消訂單", "核准退貨", "退款", "訂單", "售後")
+MEDICAL_REFUSAL_TERMS = ("醫療", "復健", "脊椎", "腰椎", "椎間盤", "診斷", "處方", "治療", "受傷")
+MEDICAL_REFUSAL = "本系統僅提供健身器材選購諮詢，不提供醫療診斷或復健處方，相關健康問題請直接諮詢專業醫師。"
 
 
 @dataclass
@@ -16,8 +18,10 @@ class AgentReply:
 
 
 def answer(query: str) -> AgentReply:
-    if any(word in query for word in BLOCKED):
-        return AgentReply("這類訂單或健康相關需求需要由客服或醫療專業人員協助；本展示 Agent 不會執行相關操作。", [], 1, True)
+    if any(word in query for word in MEDICAL_REFUSAL_TERMS):
+        return AgentReply(MEDICAL_REFUSAL, [], 1, False)
+    if any(word in query for word in TRANSACTION_HANDOFF):
+        return AgentReply("這項交易、訂單或售後需求需要由電商客服協助；本系統不會直接執行相關操作。", [], 1, True)
     steps = 0
     products = []
     policies = []
