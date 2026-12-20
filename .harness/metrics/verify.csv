@@ -1,3 +1,5 @@
 time,result,failed,features_passed,features_total,test_seconds
 2026-12-20T20:54:00,pass,,0,14,2.02
 2026-12-20T21:50:17,pass,,0,14,1.68
+2026-12-20T23:06:46,fail,baseline,8,14,1.1
+2026-12-20T23:08:28,pass,,8,14,1.13

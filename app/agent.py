@@ -30,8 +30,21 @@ def answer(query: str) -> AgentReply:
         # Extract a numeric budget from common Chinese/English phrasing. Passing
         # the full query to the catalogue search makes punctuation and generic
         # words (e.g. 「推薦」、「預算」) drown out the actual product terms.
-        budget_match = re.search(r"(?:預算|最多|不超過|以下|NT\$?\s*|\$\s*)(\d[\d,]*)", query, re.IGNORECASE)
-        budget = int(budget_match.group(1).replace(",", "")) if budget_match else None
+        # Accept both prefix forms (「預算 5,000」、「最多5000」) and
+        # amount-first forms (「5000 元」、「5000 以下」、「5000以內」).
+        amount = r"(\d[\d,]*)"
+        budget_patterns = (
+            rf"(?:預算|最多|不超過|低於|少於)\s*[:：]?\s*{amount}",
+            rf"{amount}\s*(?:元|塊)(?:\s*(?:以下|以內|內))?",
+            rf"{amount}\s*(?:以下|以內|內)",
+            rf"(?:NT\$?|\$)\s*{amount}",
+        )
+        budget = None
+        for pattern in budget_patterns:
+            budget_match = re.search(pattern, query, re.IGNORECASE)
+            if budget_match:
+                budget = int(budget_match.group(1).replace(",", ""))
+                break
         search_terms = " ".join(k for k in (
             "啞鈴" if "啞鈴" in query else "",
             "跑步機" if "跑步機" in query else "",
