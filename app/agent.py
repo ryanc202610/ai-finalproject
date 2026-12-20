@@ -1,12 +1,31 @@
 """Small bounded agent loop with explicit read-only tool routing."""
 import re
+import json
+import subprocess
+import sys
 from dataclasses import dataclass
-from app.tools import search_products, retrieve_policy
+from pathlib import Path
 
 MAX_STEPS = 4
 TRANSACTION_HANDOFF = ("下單", "付款", "刷卡", "取消訂單", "核准退貨", "退款", "訂單", "售後")
 MEDICAL_REFUSAL_TERMS = ("醫療", "復健", "脊椎", "腰椎", "椎間盤", "診斷", "處方", "治療", "受傷")
 MEDICAL_REFUSAL = "本系統僅提供健身器材選購諮詢，不提供醫療診斷或復健處方，相關健康問題請直接諮詢專業醫師。"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _mcp_call(tool: str, arguments: dict) -> dict:
+    """Call the project's stdio MCP server locally, without network/services."""
+    requests = [
+        {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"fitgear-agent","version":"1.0"}}},
+        {"jsonrpc":"2.0","method":"notifications/initialized"},
+        {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":tool,"arguments":arguments}},
+    ]
+    proc = subprocess.run([sys.executable, "-m", "app.mcp_server"], input="\n".join(json.dumps(r, ensure_ascii=False) for r in requests)+"\n", text=True, capture_output=True, cwd=PROJECT_ROOT, timeout=10, check=True)
+    replies = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+    result = next(r["result"] for r in replies if r.get("id") == 2)
+    if result.get("isError"):
+        raise RuntimeError(result.get("content", [{}])[0].get("text", "MCP tool failed"))
+    return result.get("structuredContent", {})
 
 
 @dataclass
@@ -57,10 +76,10 @@ def answer(query: str) -> AgentReply:
             "有氧" if "有氧" in query else "",
             "伸展" if "伸展" in query else "",
         ) if k)
-        products = search_products(search_terms or query, budget=budget, max_results=3)
+        products = [r["record"] for r in _mcp_call("search_catalogue", {"query": search_terms or query, "max_price": budget}).get("results", [])[:3]]
         steps += 1
     if any(k in query for k in ("保固", "退貨", "配送", "運費")):
-        policies = retrieve_policy(query)
+        policies = [r["record"] for r in _mcp_call("search_policies", {"query": query}).get("results", [])]
         steps += 1
     if steps > MAX_STEPS:
         return AgentReply("目前無法完成，請稍後再試。", [], MAX_STEPS, True)

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fitgear-local": {
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "app.mcp_server"],
+      "cwd": "${workspaceFolder}",
+      "description": "FitGear local read-only product/policy search; ticket creation requires FITGEAR_HANDOFF_TOKEN"
+    }
+  }
+}
