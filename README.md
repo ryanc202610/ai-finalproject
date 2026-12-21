@@ -25,16 +25,16 @@ flowchart LR
 | 項目 | 分數 | 實作檔案與可展示證據 |
 |---|---:|---|
 | S1 Agent 與工具 | 12 | Agent loop／步數上限：`app/agent.py`；stdio MCP 工具：`app/mcp_server.py`；設定：`mcp.json`；測試：`tests/test_mcp_and_retrieval.py`；介面截圖：[demo_web_ui.png](docs/evidence/demo_web_ui.png)。 |
-| S2 RAG 與小型評估 | 8 | 檢索：`app/retrieval.py`；知識庫：`data/products.json`、`data/policies.json`、`data/docs/buying_guide.md`、`data/docs/customer_service_faq.md`；評估：`evals/cases.json`、`app/eval_runner.py`、`docs/EVAL.md`；驗證截圖：[harness_verify_pass.png](docs/evidence/harness_verify_pass.png)。 |
-| S3 一次自我改進 | 8 | 前後量化：`reports/comparison.md`；回歸測試：`tests/test_improvement_comparison.py`；驗證截圖：[harness_verify_pass.png](docs/evidence/harness_verify_pass.png)。 |
+| S2 RAG 與小型評估 | 8 | 檢索：`app/retrieval.py`；知識庫：`data/products.json`、`data/policies.json`、`data/docs/buying_guide.md`、`data/docs/customer_service_faq.md`；評估：`evals/cases.json`、`app/eval_runner.py`、`docs/EVAL.md`；驗證截圖：[第 1 張](docs/evidence/harness_verify_pass_1.png)、[第 2 張](docs/evidence/harness_verify_pass_2.png)。 |
+| S3 一次自我改進 | 8 | 前後量化：`reports/comparison.md`；回歸測試：`tests/test_improvement_comparison.py`；驗證截圖：[第 1 張](docs/evidence/harness_verify_pass_1.png)、[第 2 張](docs/evidence/harness_verify_pass_2.png)。 |
 | S4 容器化與 CI | 8 | Image：`sandbox/Dockerfile`；Compose：`compose.yaml`、`docker-compose.yml`；workflow：`.github/workflows/ci.yml`；health test：`tests/test_health.py`；CI 截圖：[github_actions_green.png](docs/evidence/github_actions_green.png)（CI 綠燈後補入）。 |
-| S5 文件與治理 | 4 | `README.md`、`AGENTS.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`CONTRIBUTIONS.md`；驗證截圖：[harness_verify_pass.png](docs/evidence/harness_verify_pass.png)。 |
+| S5 文件與治理 | 4 | `README.md`、`AGENTS.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`CONTRIBUTIONS.md`；驗證截圖：[第 1 張](docs/evidence/harness_verify_pass_1.png)、[第 2 張](docs/evidence/harness_verify_pass_2.png)。 |
 | S6 發表 | 10 | Demo 網頁：`app/main.py`；講解步驟：`docs/evidence/demo_script.md`；介面截圖：[demo_web_ui.png](docs/evidence/demo_web_ui.png)。 |
 
 ### 證據截圖
 
 - [新版卡片式客服網頁與一鍵 Demo](docs/evidence/demo_web_ui.png)（已存在）。
-- [pytest、Eval 與 Harness check 通過畫面](docs/evidence/harness_verify_pass.png)（目前尚未在 repo 的 `docs/evidence/` 找到檔案，加入後此連結即可開啟）。
+- pytest、Eval 與 Harness check 通過畫面：[第 1 張驗證截圖](docs/evidence/harness_verify_pass_1.png)、[第 2 張驗證截圖](docs/evidence/harness_verify_pass_2.png)。
 - [GitHub Actions 自動測試與映像建置綠燈](docs/evidence/github_actions_green.png)（依作者計畫於 CI 綠燈後補入）。
 
 ## 已知限制

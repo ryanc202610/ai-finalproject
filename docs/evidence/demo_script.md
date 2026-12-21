@@ -19,4 +19,10 @@
 
 ## 存檔建議
 
-現場評分可展示瀏覽器和終端機；線上發表可將影片或投影片輸出放在本資料夾，並在此列出實際檔名。當前 repo 尚未附發表影片或截圖。
+現場評分將直接展示瀏覽器與終端機實作；本資料夾已附上最新系統實測截圖作為驗證證據：
+
+- `docs/evidence/demo_web_ui.png`：新版卡片式客服網頁與一鍵情境互動畫面。
+- [docs/evidence/harness_verify_pass_1.png](harness_verify_pass_1.png)：單元測試與驗證輸出截圖（第 1 部分）。
+- [docs/evidence/harness_verify_pass_2.png](harness_verify_pass_2.png)：Eval 10/10（100.0%）、MRR 與完整性檢查 18/18 輸出截圖（第 2 部分）。
+- `docs/evidence/github_actions_green.png`：GitHub Actions 自動化測試與建置綠燈畫面。
+

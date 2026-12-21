@@ -1,5 +1,11 @@
 # 進度紀錄
 
+## 2026-12-21　更新分段 Harness 驗證截圖連結
+
+- README 與 `docs/evidence/demo_script.md` 已將舊 `harness_verify_pass.png` 連結改為 `harness_verify_pass_1.png`、`harness_verify_pass_2.png`；兩檔已確認存在。
+- README 移除驗證截圖的待加入文字；GitHub Actions 綠燈截圖仍標記為作者後續補入。
+- 驗證：`python .harness/harness.py verify` → PASS 全部通過，26 passed，功能 14/14；lint、test、smoke 通過，附一則 deprecation warning。
+
 ## 2026-12-21　補充 README 截圖連結
 
 - README 架構圖與 S1–S6 證據對照列出三張 Demo／驗證／CI 截圖路徑；修正表格欄位結構。
