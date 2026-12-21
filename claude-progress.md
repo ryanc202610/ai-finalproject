@@ -1,5 +1,12 @@
 # 進度紀錄
 
+## 2026-12-21　補齊 README S1–S6 證據對照
+
+- README 加上 Mermaid 使用者→FastAPI→Agent→MCP/Qdrant 架構圖，並逐項將 S1–S6 對到實際程式、測試、文件或證據路徑。
+- 新增 `docs/evidence/demo_script.md`，列出四個互動 Demo 與 10 分鐘展示順序；現場發表／影片仍由作者完成。
+- 核對 `docs/evidence/`：`validation.md`、`demo_script.md`；`docs/AI_USAGE.md`、`CONTRIBUTIONS.md` 存在且非空，本次未修改。
+- 驗證：`python .harness/harness.py verify` → PASS 全部通過，26 passed，功能 14/14；lint、test、smoke 通過，附一則 Starlette/httpx deprecation warning。
+
 ## 2026-12-21　完成 S6 Demo 網頁與 Qdrant URL 選配
 
 - 美化 `GET /`，新增四個一鍵 Demo 情境、來源 ID 徽章及交易人工確認提示；搬運／樓層／防震問題導向 Markdown 知識檢索。
