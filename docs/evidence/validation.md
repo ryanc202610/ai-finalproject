@@ -12,5 +12,8 @@
 | Eval runner（Qdrant 整併前） | `10/10 passed; accuracy=100.0%; MRR=0.917`（作者實測回報） |
 | pytest（Qdrant 整併前） | `19 passed`（作者實測回報） |
 | Harness verify（Qdrant 整併前） | 全部通過（作者實測回報） |
+| Eval runner（Qdrant 整併後，最新） | `10/10 passed; accuracy=100.0%; MRR=0.833`（作者在 VS Code PowerShell 實測回報） |
+| Harness check（最新） | 18/18 項完成（作者實測回報） |
+| Qdrant 整併程式 verify | PASS；23 pytest passed（本工作階段實際執行） |
 
-本紀錄以專案作者回報的實際終端機結果為證據；目前不附終端機截圖或原始 CI log。如課程要求截圖，請將實際畫面存入本資料夾並在 README 列明檔名。
+本紀錄以專案作者回報的實際終端機結果及 Harness verify 輸出為證據；不附終端機截圖或原始 CI log。如課程要求截圖，請將實際畫面存入本資料夾並在 README 列明檔名。

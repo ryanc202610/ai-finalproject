@@ -1,5 +1,11 @@
 # 進度紀錄
 
+## 2026-12-21　記錄 Qdrant 升級後 Eval 數據
+
+- 更新 `docs/EVAL.md` 與 `docs/evidence/validation.md`：Qdrant 升級後 Eval 10/10、accuracy 100.0%、MRR 0.833；作者回報 Harness check 18/18。
+- 驗證依據：Eval 與 check 結果由作者於 VS Code PowerShell 回報；Qdrant 整併後本工作階段 verify 輸出為 PASS，23 pytest passed。
+- 留下問題：無本次文件更新相關問題。下一步由作者更新 v1.0 tag 並推送。
+
 ## 2026-12-21　建立電商 Markdown 知識庫並整併 Qdrant
 
 - 新增 `data/docs/buying_guide.md`、`customer_service_faq.md`；保留商品與政策來源 ID，依 `##` 標題切塊並以 `doc_id`、section、source ID 入庫。
