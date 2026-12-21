@@ -33,7 +33,7 @@ flowchart LR
 
 ### 證據截圖
 
-- [新版卡片式客服網頁與一鍵 Demo](docs/evidence/demo_web_ui.png)（已存在）。
+- [新版卡片式客服網頁與一鍵 Demo](docs/evidence/demo_web_ui.png)。
 - pytest、Eval 與 Harness check 通過畫面：[第 1 張驗證截圖](docs/evidence/harness_verify_pass_1.png)、[第 2 張驗證截圖](docs/evidence/harness_verify_pass_2.png)。
 - [GitHub Actions 自動測試與映像建置綠燈](docs/evidence/github_actions_green.png)。
 
