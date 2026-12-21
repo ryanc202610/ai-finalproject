@@ -25,5 +25,5 @@ MCP handoff tool -> requires FITGEAR_HANDOFF_TOKEN and explicit confirmation
 
 ## 已知限制
 
-商品與政策是虛構教學資料；離線 bigram feature vectors 不具大型語言 embedding 的語意泛化能力。工單工具目前只建立 demo 回應，不連接企業工單系統；確認 token 需由安全環境注入。10 題評估集規模小，不能推論上線品質。不得輸入個資、密碼、金鑰或付款資料。
+商品與政策是虛構資料；離線 bigram feature vectors 不具大型語言 embedding 的語意泛化能力。工單工具目前只建立 demo 回應，不連接企業工單系統；確認 token 需由安全環境注入。10 題評估集規模小，不能推論上線品質。不得輸入個資、密碼、金鑰或付款資料。
 
