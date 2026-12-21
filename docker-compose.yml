@@ -5,6 +5,8 @@ services:
       context: .
       dockerfile: sandbox/Dockerfile
     ports: ["8000:8000"]
+    environment:
+      QDRANT_PATH: /tmp/fitgear-qd
     init: true
     read_only: true
     tmpfs: [/tmp]

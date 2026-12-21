@@ -7,7 +7,7 @@
     "test": "uv run python -m pytest -q",
     "lint": "uv run python -m compileall -q app tests",
     "smoke": "uv run python -c \"from app.agent import answer; assert 'FG-D01' in answer('推薦啞鈴，預算 5000').text\"",
-    "sandbox_build": "docker build -t fitness-sandbox sandbox"
+    "sandbox_build": "docker build -t fitness-sandbox -f sandbox/Dockerfile ."
   },
   "commands_windows": {
     "setup": "uv sync",

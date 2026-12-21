@@ -16,7 +16,11 @@ def call_tool(name: str, args: dict) -> dict:
     if name == "search_catalogue":
         return {"results": retrieve(args["query"], kind="product", max_price=args.get("max_price"), limit=5)}
     if name == "search_policies":
-        return {"results": retrieve(args["query"], kind="policy", limit=5)}
+        # Merge structured policy records with Markdown FAQ/guide chunks.
+        policies = retrieve(args["query"], kind="policy", limit=5)
+        knowledge = retrieve(args["query"], kind="knowledge", limit=5)
+        combined = sorted(policies + knowledge, key=lambda row: -row["score"])[:5]
+        return {"results": combined}
     if name == "create_handoff_ticket":
         expected = os.environ.get("FITGEAR_HANDOFF_TOKEN", "")
         supplied = args.get("confirmation_token", "")

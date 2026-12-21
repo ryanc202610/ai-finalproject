@@ -2,17 +2,17 @@
 
 ## 評估方式
 
-`evals/cases.json` 提供 10 題固定案例。執行 `uv run python -m app.eval_runner` 會逐題比對 `must_include`／`must_not_include`，輸出通過數、正確率；有來源 ID 預期的案例另外計算 reciprocal rank 平均值（MRR）。向量檢索採本地中文字元 bigram cosine 與價格／類別 metadata 過濾，不依賴網路、API key、Ollama 或 Qdrant 服務。
+`evals/cases.json` 提供 10 題固定案例。執行 `uv run python -m app.eval_runner` 會逐題比對 `must_include`／`must_not_include`，輸出通過數、正確率；有來源 ID 預期的案例另外計算 reciprocal rank 平均值（MRR）。商品、政策及 `data/docs/*.md` 一併寫入 embedded Qdrant local collection `fitgear_kb`。Markdown 依 `##` 標題切塊，payload 保留 `doc_id`、section 與 source ID；中文 bigram feature-hash vector 在本機計算，kind／價格以 Qdrant metadata filter 限制。`QDRANT_PATH` 預設 `./qd` 並可覆寫；不需要網路、API key、Ollama 或外部 Qdrant 服務。
 
 ## 10 題結果
 
 | 指標 | 結果 |
 |---|---|
 | Eval 題數 | 10 |
-| 通過數與正確率 | 10/10；100.0% |
-| MRR | 0.917（只計算含型錄／政策來源 ID 的題目） |
-| pytest | 19 passed |
-| Harness verify | 全部通過 |
+| 最近一次報告（升級 Qdrant 前） | 10/10；100.0% |
+| 最近一次報告 MRR（升級 Qdrant 前） | 0.917（只計算含型錄／政策來源 ID 的題目） |
+| pytest（升級 Qdrant 前） | 19 passed |
+| Harness verify（升級 Qdrant 前） | 全部通過 |
 
 ## S3 修正前後數字
 
@@ -21,4 +21,4 @@
 | 預算「推薦居家啞鈴，預算 5000」 | 3 個來源：FG-D01、FG-B02、FG-T03；2 個超過上限 | 1 個來源：FG-D01；0 個超限 | 來源 3→1；超限 2→0。 |
 | Eval 來源與權責邊界 | 使用者回報的 pytest 曾有 1 項失敗；醫療請求原與交易共用客服轉介 | 使用者回報 pytest 7/7；醫療 `needs_human=False` 直接拒絕，交易 `needs_human=True` 轉客服 | pytest 失敗數 1→0；紅隊 6 個已回報案例 PASS。完整 Eval 集前後通過率未有兩次完整執行總表，故不估算。 |
 
-回歸測試：`tests/test_improvement_comparison.py`。使用者回報的 pytest／verify 紀錄請參閱 `docs/evidence/validation.md`。
+回歸測試：`tests/test_improvement_comparison.py`、`tests/test_mcp_and_retrieval.py`。上述歷史數字來自 Qdrant 整併前的使用者回報；Qdrant 與 Markdown 知識庫變更後需重新執行 Eval/pytest/verify，不能把歷史數字當作新索引版本結果。驗證紀錄請參閱 `docs/evidence/validation.md`。

@@ -1,5 +1,13 @@
 # 進度紀錄
 
+## 2026-12-21　建立電商 Markdown 知識庫並整併 Qdrant
+
+- 新增 `data/docs/buying_guide.md`、`customer_service_faq.md`；保留商品與政策來源 ID，依 `##` 標題切塊並以 `doc_id`、section、source ID 入庫。
+- `app/retrieval.py` 改為 Qdrant embedded local `fitgear_kb`，使用離線中文 bigram feature vectors、kind／價格 payload filter 與 token overlap guard；支援 `QDRANT_PATH`。`qd/` 已加入 ignore，Compose 使用容器 `/tmp/fitgear-qd`。
+- 新增 Markdown chunk、來源保留、Qdrant 隔離路徑與檢索單元測試；更新 README、Eval 架構說明及 Harness sandbox build 命令。
+- 驗證：`python .harness/harness.py verify` → **PASS 全部通過，23 passed，功能 14/14**；lint、test、smoke 均通過。pytest 有一則 Starlette/httpx deprecation warning。
+- 留下：Qdrant 升級後的新 Eval 10 題數字尚未由作者重跑；文件保留升級前 10/10、MRR 0.917 作為歷史值。下一步由作者執行 Eval 與 baseline，確認新索引排名。
+
 最新的紀錄放最上面。每個 Session 收工前加一段：日期、完成的項目、驗證方式（附指令）、留下的問題。
 
 ## 2026-12-20　建立 Harness
