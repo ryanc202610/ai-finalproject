@@ -4,7 +4,7 @@
 
 `evals/cases.json` 提供 10 題固定案例。執行 `uv run python -m app.eval_runner` 會逐題比對 `must_include`／`must_not_include`，輸出通過數、正確率；有來源 ID 預期的案例另外計算 reciprocal rank 平均值（MRR）。商品、政策及 `data/docs/*.md` 一併寫入 Qdrant collection `fitgear_kb`。Markdown 依 `##` 標題切塊，payload 保留 `doc_id`、section 與 source ID；中文 bigram feature-hash vector 在本機計算，kind／價格以 Qdrant metadata filter 限制。未設定 `QDRANT_URL` 時使用 embedded local `QDRANT_PATH`（預設 `./qd`）；設定 `QDRANT_URL` 可連線外部 Qdrant Dashboard 展示。CI 不設定 URL，保持離線模式。
 
-## 10 題結果
+## S2 10 題評估集，評估結果
 
 | 指標 | 結果 |
 |---|---|
@@ -13,11 +13,11 @@
 | Qdrant 升級前 MRR | 0.917（只計算含型錄／政策來源 ID 的題目） |
 | Qdrant 升級後 Eval（最新實測） | 10/10；100.0% |
 | Qdrant 升級後 MRR（最新實測） | 0.833（只計算含型錄／政策來源 ID 的題目） |
-| pytest（Qdrant verify session） | 23 passed |
+| pytest（Qdrant verify session） | 26 passed |
 | Harness verify（Qdrant verify session） | PASS |
 | Harness check（最新作者回報） | 18/18 項完成 |
 
-## S3 修正前後數字
+## S3 自我改進前後數字
 
 | 案例 | 修正前 | 修正後 | 量化 |
 |---|---|---|---|
