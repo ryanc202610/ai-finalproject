@@ -1,5 +1,4 @@
 """Offline Chinese-bigram vector retrieval persisted in embedded Qdrant."""
-import hashlib
 import json
 import os
 import re
@@ -89,6 +88,16 @@ def _filter(kind: str | None, max_price: int | None, query_features: list[str]):
     return models.Filter(must=must) if must else None
 
 
+def open_client(path: str | None = None, url: str | None = None):
+    """Select remote Qdrant only when explicitly configured, else embedded local."""
+    remote_url = url or os.getenv("QDRANT_URL")
+    if remote_url:
+        return QdrantClient(url=remote_url)
+    db_path = path or os.getenv("QDRANT_PATH", "./qd")
+    os.makedirs(db_path, exist_ok=True)
+    return QdrantClient(path=db_path)
+
+
 def retrieve(query: str, *, kind: str | None = None, max_price: int | None = None,
              limit: int = 5, path: str | None = None) -> list[dict]:
     """Index current JSON/Markdown sources and query embedded Qdrant locally.
@@ -97,10 +106,8 @@ def retrieve(query: str, *, kind: str | None = None, max_price: int | None = Non
     via QDRANT_PATH and avoids retaining an embedded database file lock between
     MCP subprocess calls.
     """
-    db_path = path or os.getenv("QDRANT_PATH", "./qd")
-    os.makedirs(db_path, exist_ok=True)
     docs = documents()
-    client = QdrantClient(path=db_path)
+    client = open_client(path=path)
     try:
         if not client.collection_exists(COLLECTION):
             client.create_collection(COLLECTION, vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))

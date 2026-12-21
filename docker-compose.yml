@@ -7,6 +7,7 @@ services:
     ports: ["8000:8000"]
     environment:
       QDRANT_PATH: /tmp/fitgear-qd
+      QDRANT_URL: ${QDRANT_URL:-}
     init: true
     read_only: true
     tmpfs: [/tmp]

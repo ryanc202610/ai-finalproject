@@ -78,7 +78,7 @@ def answer(query: str) -> AgentReply:
         ) if k)
         products = [r["record"] for r in _mcp_call("search_catalogue", {"query": search_terms or query, "max_price": budget}).get("results", [])[:3]]
         steps += 1
-    if any(k in query for k in ("保固", "退貨", "配送", "運費")):
+    if any(k in query for k in ("保固", "退貨", "配送", "運費", "搬運", "樓層", "防震", "降噪", "安裝", "鑑賞期")):
         policies = [r["record"] for r in _mcp_call("search_policies", {"query": query}).get("results", [])]
         steps += 1
     if steps > MAX_STEPS:

@@ -2,7 +2,8 @@ import os
 import pytest
 from app.agent import _mcp_call
 from app.mcp_server import call_tool
-from app.retrieval import retrieve, chunk_markdown, documents
+from app.retrieval import retrieve, chunk_markdown, documents, open_client
+from app.agent import answer
 
 
 def test_agent_calls_local_mcp_catalogue_tool_without_network():
@@ -57,3 +58,22 @@ def test_qdrant_retrieves_markdown_section_with_citation():
     hit = next(row for row in results if row["doc_id"] == "customer_service_faq")
     assert hit["section"] == "運送與樓層搬運"
     assert hit["source_id"].startswith("doc:customer_service_faq:")
+
+
+def test_qdrant_url_selects_remote_client_only_when_configured(monkeypatch, tmp_path):
+    import app.retrieval as retrieval
+    calls = []
+    monkeypatch.setattr(retrieval, "QdrantClient", lambda **kwargs: calls.append(kwargs) or kwargs)
+    monkeypatch.setenv("QDRANT_URL", "http://localhost:6333")
+    assert open_client(path=str(tmp_path / "unused")) == {"url": "http://localhost:6333"}
+    assert calls[-1] == {"url": "http://localhost:6333"}
+    monkeypatch.delenv("QDRANT_URL")
+    local_path = str(tmp_path / "local")
+    assert open_client(path=local_path) == {"path": local_path}
+    assert calls[-1] == {"path": local_path}
+
+
+def test_agent_surfaces_markdown_citation_for_apartment_demo():
+    reply = answer("公寓樓層搬運與防震：大型器材搬運條件與防震建議？")
+    assert reply.sources
+    assert any(source.startswith("doc:customer_service_faq:") or source.startswith("doc:buying_guide:") for source in reply.sources)

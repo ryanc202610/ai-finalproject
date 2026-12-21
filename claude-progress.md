@@ -1,5 +1,13 @@
 # 進度紀錄
 
+## 2026-12-21　完成 S6 Demo 網頁與 Qdrant URL 選配
+
+- 美化 `GET /`，新增四個一鍵 Demo 情境、來源 ID 徽章及交易人工確認提示；搬運／樓層／防震問題導向 Markdown 知識檢索。
+- `app/retrieval.py` 支援 `QDRANT_URL` 遠端 Qdrant；未設定時仍使用 `QDRANT_PATH`／`./qd` embedded local。Compose 轉交可選 URL，CI 未設定時保持離線。
+- 新增前端與 Qdrant client 選擇測試，保留既有 API schema。
+- 驗證：`python .harness/harness.py verify` → **PASS 全部通過，26 passed，功能 14/14**；lint、test、smoke 均通過。pytest 有一則 Starlette/httpx deprecation warning。
+- 留下問題：無本次功能相關問題；尚未更新 tag 或推送，依使用者安排由使用者處理。
+
 ## 2026-12-21　記錄 Qdrant 升級後 Eval 數據
 
 - 更新 `docs/EVAL.md` 與 `docs/evidence/validation.md`：Qdrant 升級後 Eval 10/10、accuracy 100.0%、MRR 0.833；作者回報 Harness check 18/18。

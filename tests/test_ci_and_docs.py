@@ -30,3 +30,4 @@ def test_both_compose_files_use_same_project_image_and_healthcheck():
         assert "context: ." in content
         assert "dockerfile: sandbox/Dockerfile" in content
         assert "/health" in content
+        assert "QDRANT_URL" in content
