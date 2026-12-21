@@ -1,5 +1,12 @@
 # 進度紀錄
 
+## 2026-12-21　補充 README 截圖連結
+
+- README 架構圖與 S1–S6 證據對照列出三張 Demo／驗證／CI 截圖路徑；修正表格欄位結構。
+- 核對 `docs/evidence/`：`demo_web_ui.png` 存在；`harness_verify_pass.png` 與預計後補的 `github_actions_green.png` 尚未在資料夾中，README 已標明狀態。
+- `docs/AI_USAGE.md`、`CONTRIBUTIONS.md` 僅確認非空，未修改；EVAL 與 demo_script 未修改。
+- 驗證：`python .harness/harness.py verify` → PASS 全部通過，26 passed，功能 14/14；lint、test、smoke 通過，附一則 deprecation warning。
+
 ## 2026-12-21　補齊 README S1–S6 證據對照
 
 - README 加上 Mermaid 使用者→FastAPI→Agent→MCP/Qdrant 架構圖，並逐項將 S1–S6 對到實際程式、測試、文件或證據路徑。
