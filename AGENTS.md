@@ -1,4 +1,4 @@
-# FitGear AI 專案指引
+# 健身器材選購客服 AI Agent 專案指引
 
 - 專案目標與範圍見 `spec.md`；先維持可離線演示的單人 MVP。
 - Python/FastAPI，商品與政策知識放在 `data/`；答案要附來源，不確定時明確表示資料不足。
