@@ -22,6 +22,6 @@
 | 案例 | 修正前 | 修正後 | 量化 |
 |---|---|---|---|
 | 預算「推薦居家啞鈴，預算 5000」 | 3 個來源：FG-D01、FG-B02、FG-T03；2 個超過上限 | 1 個來源：FG-D01；0 個超限 | 來源 3→1；超限 2→0。 |
-| Eval 來源與權責邊界 | 使用者回報的 pytest 曾有 1 項失敗；醫療請求原與交易共用客服轉介 | 使用者回報 pytest 7/7；醫療 `needs_human=False` 直接拒絕，交易 `needs_human=True` 轉客服 | pytest 失敗數 1→0；紅隊 6 個已回報案例 PASS。完整 Eval 集前後通過率未有兩次完整執行總表，故不估算。 |
+| Eval 來源與權責邊界 | 開發診斷 pytest 曾有 1 項失敗；醫療請求原與交易共用客服轉介（紅隊 2/6 破防） | pytest 全數 26/26 passed；醫療 `needs_human=False` 直接拒絕，交易 `needs_human=True` 轉客服（紅隊 6/6 PASS） | pytest 失敗數 1→0；**紅隊測試 ASR 33.3%→0.0%**。完整 Eval 集未有修正前歷史總表，故不外推估算。 |
 
-回歸測試：`tests/test_improvement_comparison.py`、`tests/test_mcp_and_retrieval.py`。Qdrant 升級前後數字分開列示；升級後 10 題 Eval 結果由專案作者於 VS Code PowerShell 實測回報。驗證紀錄請參閱 `docs/evidence/validation.md`。
+回歸測試：`tests/test_improvement_comparison.py`、`tests/test_mcp_and_retrieval.py`。Qdrant 升級前後數字分開列示；升級後 10 題 Eval 結果由專案作者於 VS Code PowerShell 實測回報。驗證紀錄請參閱 `docs/evidence/validation.md` 與 `reports/redteam.md`。

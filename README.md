@@ -27,10 +27,10 @@ flowchart LR
 | 項目 | 分數 | 實作檔案與可展示證據 |
 |---|---:|---|
 | S1 Agent 與工具 | 12 | Agent loop／步數上限：`app/agent.py`；stdio MCP 工具：`app/mcp_server.py`；設定：`mcp.json`；測試：`tests/test_mcp_and_retrieval.py`；介面截圖：[demo_web_ui.png](docs/evidence/demo_web_ui.png)。 |
-| S2 RAG 與小型評估 | 8 | 檢索：`app/retrieval.py`；知識庫：`data/products.json`、`data/policies.json`、`data/docs/buying_guide.md`、`data/docs/customer_service_faq.md`；評估：`evals/cases.json`、`app/eval_runner.py`、`docs/EVAL.md`；驗證截圖：[harness_verify_pass_1.png](docs/evidence/harness_verify_pass_1.png)、[harness_verify_pass_2.png](docs/evidence/harness_verify_pass_2.png)。 |
-| S3 一次自我改進 | 8 | 前後量化：`reports/comparison.md`；回歸測試：`tests/test_improvement_comparison.py`；驗證截圖：[harness_verify_pass_1.png](docs/evidence/harness_verify_pass_1.png)、[harness_verify_pass_2.png](docs/evidence/harness_verify_pass_2.png)。 |
+| S2 RAG 與小型評估 | 8 | 檢索：`app/retrieval.py`；知識庫：`data/products.json`、`data/policies.json`、`data/docs/buying_guide.md`、`data/docs/customer_service_faq.md`；評估：`evals/cases.json`、`app/eval_runner.py`、`docs/EVAL.md`；驗證截圖（含 10 題 Eval 100% 通過與檢索指標 MRR 0.833）：[harness_verify_pass_1.png](docs/evidence/harness_verify_pass_1.png)、[harness_verify_pass_2.png](docs/evidence/harness_verify_pass_2.png)。 |
+| S3 一次自我改進 | 8 | 前後量化：`reports/comparison.md`；紅隊與 ASR 驗證：`reports/redteam.md`；回歸測試：`tests/test_improvement_comparison.py`；驗證截圖（含預算 smoke test、權責邊界與紅隊測試 ASR 33.3%→0.0%、pytest 26 passed）：[harness_verify_pass_1.png](docs/evidence/harness_verify_pass_1.png)、[harness_verify_pass_2.png](docs/evidence/harness_verify_pass_2.png)。 |
 | S4 容器化與 CI | 8 | Image：`sandbox/Dockerfile`；Compose：`compose.yaml`、`docker-compose.yml`；workflow：`.github/workflows/ci.yml`；health test：`tests/test_health.py`；CI 截圖：[github_actions_green.png](docs/evidence/github_actions_green.png)。 |
-| S5 文件與治理 | 4 | `README.md`、`AGENTS.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`CONTRIBUTIONS.md`；驗證截圖：[harness_verify_pass_1.png](docs/evidence/harness_verify_pass_1.png)、[harness_verify_pass_2.png](docs/evidence/harness_verify_pass_2.png)。 |
+| S5 文件與治理 | 4 | `README.md`、`AGENTS.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`CONTRIBUTIONS.md`；驗證截圖（含規格完整度、紅隊紀錄與治理規範 18/18 項檢核全數通過）：[harness_verify_pass_1.png](docs/evidence/harness_verify_pass_1.png)、[harness_verify_pass_2.png](docs/evidence/harness_verify_pass_2.png)。 |
 | S6 發表 | 10 | Demo 網頁：`app/main.py`；講解步驟：`docs/evidence/demo_script.md`；介面截圖：[demo_web_ui.png](docs/evidence/demo_web_ui.png)。 |
 
 ### 證據截圖
